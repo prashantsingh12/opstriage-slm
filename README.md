@@ -4,7 +4,7 @@ Domain-specialized small language model for enterprise incident triage, observab
 
 **Research prototype — human-reviewed advisory only.**
 
-[Hugging Face adapter](https://huggingface.co/prashantsingh12/adaption_opstriage_slm_v2_1) · [Kaggle evaluation](https://www.kaggle.com/code/prashantsingh/opstriage-slm-v2-1-adaptive-challen2026) · [Evaluation report](EVALUATION.md) · [Safety and limitations](LIMITATIONS.md)
+[Hugging Face adapter](https://huggingface.co/prashantsingh12/adaption_opstriage_slm_v2_1) · [Kaggle evaluation](https://www.kaggle.com/code/prashantsingh/opstriage-slm-v2-1-adaptive-challenge2026) · [Evaluation report](EVALUATION.md) · [Safety and limitations](LIMITATIONS.md)
 
 ## Problem and approach
 
