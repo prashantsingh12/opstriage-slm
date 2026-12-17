@@ -1,6 +1,6 @@
 # Comparative Evaluation — OpsTriage-SLM v2.1
 
-17 December 2026. [Primary Kaggle notebook](https://www.kaggle.com/code/prashantsingh/opstriage-slm-v2-1-adaptive-challen2026). Six author-defined scenarios; twelve saved inference responses. Base and unmerged PEFT adapter evaluated on identical tokenized inputs with explicit priority and JSON instructions, alternating model order. Tesla T4 x2 runtime logs. Manual assessment is AI-assisted and author-approved, not independently adjudicated.
+17 December 2026. [Primary Kaggle notebook](https://www.kaggle.com/code/prashantsingh/opstriage-slm-v2-1-adaptive-challenge2026). Six author-defined scenarios; twelve saved inference responses. Base and unmerged PEFT adapter evaluated on identical tokenized inputs with explicit priority and JSON instructions, alternating model order. Tesla T4 x2 runtime logs. Manual assessment is AI-assisted and author-approved, not independently adjudicated.
 
 ## Primary results
 
