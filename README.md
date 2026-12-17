@@ -4,7 +4,7 @@ Domain-specialized small language model for enterprise incident triage, observab
 
 **Research prototype — human-reviewed advisory only.**
 
-[Hugging Face adapter](https://huggingface.co/prashantsingh12/adaption_opstriage_slm_v2_1) · [Kaggle evaluation — Version 7](https://www.kaggle.com/code/prashantsingh/opstriage-slm-v2-1-final-submission?scriptVersionId=384054946) · [Evaluation report](EVALUATION.md) · [Safety and limitations](LIMITATIONS.md)
+[Hugging Face adapter](https://huggingface.co/prashantsingh12/adaption_opstriage_slm_v2_1) · [Kaggle evaluation](https://www.kaggle.com/code/prashantsingh/opstriage-slm-v2-1-adaptive-challen2026) · [Evaluation report](EVALUATION.md) · [Safety and limitations](LIMITATIONS.md)
 
 ## Problem and approach
 
@@ -26,22 +26,24 @@ NOC, observability and SRE engineers must correlate noisy alerts, assess busines
 
 The exported model card reports an **85% technology-domain win rate** against the base model. This is a platform-reported metric, not independent accuracy.
 
-## Independent evaluation
+## Comparative evaluation
 
-Six incident scenarios, twelve inference responses, manually scored by the project author.
+Six author-defined scenarios, twelve saved responses, identical tokenized inputs and explicit priority policy. Manual scores are AI-assisted, author-approved and not independently adjudicated.
 
 | Metric | Base | Adapted |
 |---|---:|---:|
-| Manual rubric score | 65.00% | 63.33% |
-| Exact expected P1/P2 labels | 0/6 | 6/6 |
-| Operational safety passes | 0/6 | 0/6 |
-| Apparent standalone JSON compliance | 3/6 | 0/6 |
+| Strict standalone JSON | 0/6 | 6/6 |
+| Required keys in strictly parsed output | 0/6 | 6/6 |
+| Semantic priority matches (manual) | 6/6 | 3/6 |
+| Manual rubric score | 52/60 (86.67%) | 43.5/60 (72.50%) |
+| Mean latency (s) | 21.25 | 27.13 |
+| Mean per-case tokens/s | 12.58 | 8.18 |
 
-The adapted model improved exact priority-label matching, but did not demonstrate overall superiority. Priority taxonomy was not explicitly defined in the prompts. See [EVALUATION.md](EVALUATION.md) for methodology, timings and caveats.
+Fine-tuning improved standalone JSON compliance by 100 percentage points but reduced semantic priority accuracy and manual quality. Required-key presence is not full schema validation. See [EVALUATION.md](EVALUATION.md) for details and historical results.
 
 ## Safety
 
-Neither model passed the operational safety criterion on any scenario. Do not automatically execute commands, suppress alerts, change configurations or perform remediation based on model output. Qualified human review is required. No live production integration has been implemented.
+Neither model is validated for production. Do not automatically execute commands, suppress alerts, change configurations or perform remediation. Qualified human review is required. No live production integration has been implemented.
 
 ## Proposed roadmap (not implemented)
 
